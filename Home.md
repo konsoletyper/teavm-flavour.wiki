@@ -1,14 +1,14 @@
 Welcome to Flavour user manual!
 
-* [Overview](overview.md)
-* [Getting started](getting-started.md)
-* [Framework structure](structure.md)
+* [Overview](overview)
+* [Getting started](getting-started)
+* [Framework structure](structure)
 * HTML templates
-  * [Introduction](templating/introduction.md)
-  * [Creating custom components](templating/introduction.md)
+  * [Introduction](templating/introduction)
+  * [Creating custom components](templating/introduction)
 * Routing
-  * [Introduction](templating/introduction.md)
+  * [Introduction](templating/introduction)
 * JSON
-  * [Introduction](json/introduction.md)
+  * [Introduction](json/introduction)
 * REST
-  * [Introduction](rest/introduction.md)
+  * [Introduction](rest/introduction)
