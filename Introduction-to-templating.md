@@ -19,7 +19,9 @@ To create a new page you need two things:
 
 Flavour does not force you with a certain structure of the view class.
 It can extend, implement anything you want, define any methods and fields, and so forth.
-The only thing you need is to mark this class with [@BindTemplate](https://github.com/konsoletyper/teavm-flavour/blob/master/templates/src/main/java/org/teavm/flavour/templates/BindTemplate.java) annotation which specifies relative path to template.
+The only thing you need is to mark this class with 
+[@BindTemplate](https://github.com/konsoletyper/teavm-flavour/blob/master/templates/src/main/java/org/teavm/flavour/templates/BindTemplate.java) 
+annotation which specifies relative path to template.
 The template is an HTML file that must be somewhere in project's resources (i.e. `src/main/resources` by convention).
 Additionally to regular HTML elements, template file may contain some extended elements provided by Flavour.
 
@@ -75,14 +77,18 @@ Of course, your master `index.html` should contain element with `application-con
 
 # Interacting with template engine
 
-The main entry point to template engine is [Templates](https://github.com/konsoletyper/teavm-flavour/blob/master/templates/src/main/java/org/teavm/flavour/templates/Templates.java) class.
+The main entry point to template engine is 
+[Templates](https://github.com/konsoletyper/teavm-flavour/blob/master/templates/src/main/java/org/teavm/flavour/templates/Templates.java) class.
 For basic usage you need only two methods:
 
-* `Templates.bind(Object, HTMLElement|String)` which binds instance of view class to the element of static HTML, specified either as `HTMLElement` instance or by id.
+* `Templates.bind(Object, HTMLElement|String)` which binds instance of view class to the element of static HTML,
+  specified either as `HTMLElement` instance or by id.
 * `Templates.update()` forces updating of all bound templates.
   Usually, Flavour is smart enough to automatically update DOM.
-  However, sometimes it does not know enough about your code, so you have to use this method to tell template engine to update explicitly.
+  However, sometimes it does not know enough about your code, 
+  so you have to use this method to tell template engine to update explicitly.
   This includes situations when you work with timers.
-  Remember, it's not very expensive to update DOM, since Flavour performs dirty check and performs only as few DOM operations as possible.
+  Remember, it's not very expensive to update DOM, 
+  since Flavour performs dirty check and performs only as few DOM operations as possible.
 
 There are some other methods, but they are intended for advanced usage, primarily for creating custom components

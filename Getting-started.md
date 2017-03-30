@@ -1,11 +1,13 @@
 # Prerequisites
 
 Flavour is based on TeaVM.
-TeaVM does not need special installation, it's simply available on Maven Central and Bintray, so you should simply provide proper dependencies in your `pom.xml`.
+TeaVM does not need special installation, it's simply available on Maven Central and Bintray, 
+so you should simply provide proper dependencies in your `pom.xml`.
 The only optional thing your may want is to get TeaVM supported in IDE.
 A section below describes how to install TeaVM plugin in IDEA.
 
-Flavour uses Maven as a build system, and it's the only official option, since TeaVM only supports Maven (but there may be 3rd party plugins for Gradle).
+Flavour uses Maven as a build system, and it's the only official option, since TeaVM only supports Maven 
+(but there may be 3rd party plugins for Gradle).
 
 Of course you need JDK 8+ installed.
 
@@ -16,10 +18,16 @@ The provided instructions explain how to setup development versions of correspon
 
 # Installing TeaVM
 
-Open *Settings -> Plugins -> Browse repositories... -> Manage repositories...*, click Add button and enter `http://teavm.org/idea/dev/teavmRepository.xml`.
+Open *Settings -> Plugins -> Browse repositories... -> Manage repositories...*, 
+click Add button and enter `http://teavm.org/idea/dev/teavmRepository.xml`.
 Then get back to *Browse repositories* and pick TeaVM plugin from the list.
 
-After plugin installed, you can enable experimental compiler daemon which speeds up recompilation speed. To to so, go to *Settings* -> *Build, Execution, Deployment* -> *Compiler* -> *TeaVM compiler* and enable *use build daemon* flag.
+After plugin installed, you can enable experimental compiler daemon which speeds up recompilation speed. 
+To to so, go to *Settings* -> *Build, Execution, Deployment* -> *Compiler* -> *TeaVM compiler* 
+and enable *use build daemon* flag.
+
+Using TeaVM plugin for IDEA, you won't need to run Maven each time to rebuild JavaScript.
+Standard *Build Project* button will rebuild JavaScript as soon as Java compiler completes its work.
 
 
 # Creating the first project
