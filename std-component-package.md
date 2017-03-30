@@ -1,4 +1,4 @@
-This package includes following directives:
+This package includes following components:
 
 * [foreach](#foreach)
 * [if](#if)
