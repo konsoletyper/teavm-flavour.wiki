@@ -16,6 +16,52 @@ It is not published on Maven Central, nor it's supported by stable versions of T
 The provided instructions explain how to setup development versions of corresponding tools.*
 
 
+# Configuring bintray repository
+
+Flavour artifacts are published on bintray.
+You should configure Maven in order to start development with Flavour.
+
+First, create a new `$HOME/.m2/settings.xml` file, if missing, with the following content:
+
+```xml
+<?xml version="1.0" encoding="UTF-8" ?>
+<settings xsi:schemaLocation='http://maven.apache.org/SETTINGS/1.0.0 http://maven.apache.org/xsd/settings-1.0.0.xsd'
+          xmlns='http://maven.apache.org/SETTINGS/1.0.0' xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance'>
+    
+  <profiles>
+    <profile>
+      <repositories>
+        <repository>
+          <snapshots>
+            <enabled>false</enabled>
+          </snapshots>
+          <id>bintray-konsoletyper-teavm</id>
+          <name>bintray</name>
+          <url>http://dl.bintray.com/konsoletyper/teavm</url>
+        </repository>
+      </repositories>
+      <pluginRepositories>
+        <pluginRepository>
+          <snapshots>
+            <enabled>false</enabled>
+          </snapshots>
+          <id>bintray-konsoletyper-teavm</id>
+          <name>bintray-plugins</name>
+          <url>http://dl.bintray.com/konsoletyper/teavm</url>
+        </pluginRepository>
+      </pluginRepositories>
+      <id>bintray</id>
+    </profile>
+  </profiles>
+  <activeProfiles>
+    <activeProfile>bintray</activeProfile>
+  </activeProfiles>
+</settings>
+```
+
+If you already have this file, simply copy relevant parts there.
+
+
 # Installing TeaVM
 
 Open *Settings -> Plugins -> Browse repositories... -> Manage repositories...*, 
@@ -30,15 +76,20 @@ Using TeaVM plugin for IDEA, you won't need to run Maven each time to rebuild Ja
 Standard *Build Project* button will rebuild JavaScript as soon as Java compiler completes its work.
 
 
-# Creating the first project
+# Creating a first project
 
-The easiest way to create a new project is to clone existing sample with the command:
+Run the command provided below:
 
 ```
-git clone https://github.com/konsoletyper/teavm-flavour-template.git
+mvn archetype:generate \
+  -DarchetypeGroupId=org.teavm.flavour \
+  -DarchetypeArtifactId=teavm-flavour-application \
+  -DarchetypeVersion=0.1.0-dev-10
 ```
 
-You can build the project as usual by `mvn package`.
+This should generate a new minimal Flavour application.
+
+You can build the generated project as usual by `mvn package`.
 After successful build you should be able to open `target/hello-1.0-SNAPSHOT/index.html` in your browser.
 
 
