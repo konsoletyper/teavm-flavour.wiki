@@ -158,7 +158,7 @@ Where:
 
 # insert
 
-Embeds one page into another.
+Inserts HTML fragment.
 
 Syntax:
 
@@ -192,16 +192,16 @@ Example:
 class FunctionsView {
     private Object function;
     
-    public Object getFunction() {
+    public Fragment getFunction() {
         return function;
     }
     
     public void showFibonacci() {
-        function = new Fibonacci();
+        function = Templates.create(new Fibonacci());
     }
     
     public void showPrime() {
-        function = new PrimeNumbers();
+        function = Templates.create(new PrimeNumbers());
     }
 }
 ```

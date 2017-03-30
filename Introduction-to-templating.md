@@ -79,7 +79,7 @@ Of course, your master `index.html` should contain element with `application-con
 
 The main entry point to template engine is 
 [Templates](https://github.com/konsoletyper/teavm-flavour/blob/master/templates/src/main/java/org/teavm/flavour/templates/Templates.java) class.
-For basic usage you need only two methods:
+For basic usage you need only these methods:
 
 * `Templates.bind(Object, HTMLElement|String)` which binds instance of view class to the element of static HTML,
   specified either as `HTMLElement` instance or by id.
@@ -90,5 +90,6 @@ For basic usage you need only two methods:
   This includes situations when you work with timers.
   Remember, it's not very expensive to update DOM, 
   since Flavour performs dirty check and performs only as few DOM operations as possible.
+* `Templates.create()` creates `Fragment` instance from given view object.
 
 There are some other methods, but they are intended for advanced usage, primarily for creating custom components
