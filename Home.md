@@ -12,6 +12,7 @@ Welcome to Flavour user manual!
     * [html package](html-component-package)
   * [Expression language syntax](Expression-language-syntax)
   * [Creating custom components](Creating-custom-components)
+  * [Components: advanced topics](Components-advanced-topics.md)
 * Routing
   * [Introduction](Introduction-to-routing)
 * JSON
