@@ -20,5 +20,5 @@ Flavour provides the number of standard component packages:
   which renders its body if a certain condition holds.
 * [attr](attr-component-package) &ndash; contains components to declare attributes with dynamically computed values.
 * [event](event-component-package) &ndash; contains components to bind events to methods of the view class.
-* **html** &ndash; contains components to work with HTML-specific DOM.
+* [html](html-component-package) &ndash; contains components to work with HTML-specific DOM.
 

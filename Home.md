@@ -6,7 +6,10 @@ Welcome to Flavour user manual!
 * HTML templates
   * [Introduction](Introduction-to-templating)
   * [Using standard components](Using-standard-components)
-    * [std package](std-directive-package)
+    * [std package](std-component-package)
+    * [attr package](attr-component-package)
+    * [event package](event-component-package)
+    * [html package](html-component-package)
   * [Expression language syntax](Expression-language-syntax)
   * [Creating custom components](Creating-custom-components)
 * Routing

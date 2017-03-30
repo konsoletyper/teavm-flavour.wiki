@@ -29,7 +29,7 @@ Example:
 <ul>
   <li><strong>First name</strong>: <html:text value="employee.firstName"/></li>
   <li><strong>Last name</strong>: <html:text value="employee.lastName"/></li>
-  <li><strong>Salary name</strong>: $<html:text value="employee.salary"/></li>
+  <li><strong>Salary</strong>: $<html:text value="employee.salary"/></li>
 </ul>
 ```
 
