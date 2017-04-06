@@ -150,3 +150,47 @@ creates DOM fragments from them and supplies these fragments via `content` prope
 which we just displayed in `master.html`.
 
 You can run application and append `#/`, `#/hello/anonymous` and `#/goodbye` to test our new application.
+
+
+# Generating links
+
+There are two ways of generating links:
+
+* insert them to the web page;
+* generate them programmatically and manually update URL hash.
+
+Let's update our application to use both ways.
+First, add following code to `IndexView`:
+
+```java
+    public void sayHello() {
+        Routing.open(HelloRoute.class).hello(name);
+    }
+```
+
+and of course, bind this method to `click` event in `index.html`:
+
+```html
+  <button type="button" event:click="sayHello()">Hello</button>
+```
+
+Now, pressing the button on the first page of our application transfers user to corresponding page
+*and* updates URL in browser's location bar.
+
+Second, add the following code to `HelloView`:
+
+```java
+    public HelloRoute route(Consumer<String> consumer) {
+        return Routing.build(HelloRoute.class, consumer);
+    }
+```
+
+and the following markup to `hello.html`:
+
+```html
+<div>
+  <a html:link="c -> route(c).goodbye()">Goodbye!</a>
+</div>
+```
+
+Now, hello page has a link to goodbye page.
