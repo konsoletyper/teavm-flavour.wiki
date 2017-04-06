@@ -189,7 +189,7 @@ and the following markup to `hello.html`:
 
 ```html
 <div>
-  <a html:link="c -> route(c).goodbye()">Goodbye!</a>
+  <a html:link="route(it).goodbye()">Goodbye!</a>
 </div>
 ```
 
