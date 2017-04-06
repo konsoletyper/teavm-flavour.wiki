@@ -17,5 +17,4 @@ Welcome to Flavour user manual!
 * [Routing](Routing)
 * JSON
   * [Introduction](Introduction-to-JSON-serialization)
-* REST
-  * [Introduction](Introduction-to-REST)
+* [REST client](REST-client)
