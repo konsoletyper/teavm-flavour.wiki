@@ -14,6 +14,7 @@ Welcome to Flavour user manual!
   * [Creating custom components](Creating-custom-components)
   * [Components: advanced topics](Components-advanced-topics)
 * [Form validation](Form-validation)
+* [Advanced UI components](Advanced-UI-components)
 * [Routing](Routing)
 * [JSON](JSON)
 * [REST client](REST-client)
