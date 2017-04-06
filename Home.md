@@ -15,6 +15,5 @@ Welcome to Flavour user manual!
   * [Components: advanced topics](Components-advanced-topics)
 * [Form validation](Form-validation)
 * [Routing](Routing)
-* JSON
-  * [Introduction](Introduction-to-JSON-serialization)
+* [JSON](JSON)
 * [REST client](REST-client)

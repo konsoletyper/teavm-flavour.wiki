@@ -9,7 +9,7 @@ reusing JAX-RS declarations both to declare REST services and use them from clie
 
 Let's start by creating a client for server-side math library.
 For now this library only supports addition of integer numbers.
-Consider, someone has implemented server that accepts GET queries to address:
+Suppose, someone has implemented server that accepts GET queries to address:
 
 ```
 /api/math/integers/sum?a={number}&b={number}
