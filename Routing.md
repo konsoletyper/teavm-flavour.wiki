@@ -194,3 +194,49 @@ and the following markup to `hello.html`:
 ```
 
 Now, hello page has a link to goodbye page.
+
+
+# Advanced topics
+
+## Path parameters
+ 
+You can place path parameters everywhere, they are not constrained to be separated by `/` character.
+I.e. the following pattern is valid:
+
+```java
+@Path("/hello-{firstName}-{lastName}")
+```
+
+Note that this pattern is ambiguous. For example, consider this input string:
+
+```
+hello-a-b-c
+```
+
+Both `firstName="a-b", secondName="c"` and `firstName="a", secondName="b-c"` are possible.
+Flavour applies greedy algorithm, so the first option will be returned.
+
+## Using regular expressions
+
+For `String` path parameters it's possible to provide custom regular expressions.
+All you need is to put `@Pattern` annotation on a corresponding method parameter.
+
+```java
+    @Path("/hello/{name}")
+    void hello(@Pattern("[A-Za-z]+( +[A-Za-z]+)?") @PathParameter("name") String name);
+```
+
+
+This only affects parser, not generator.
+
+## Mapping to Java types
+
+Path parameters may have only following types:
+
+* **String**.
+* **byte**, **short**, **int**, **float**, **double**, either boxed and unboxed.
+* **BigInteger**, **BigDecimal**.
+* **java.util.Date**, 
+  matches either date (`yyyy-MM-dd`) or timestamp (`yyyy-MM-ddThh:mm:ss`) format.
+  Always produces timestamp format.
+* Enum fields. Represented by their names.
