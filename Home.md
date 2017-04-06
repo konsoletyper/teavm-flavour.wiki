@@ -13,6 +13,7 @@ Welcome to Flavour user manual!
   * [Expression language syntax](Expression-language-syntax)
   * [Creating custom components](Creating-custom-components)
   * [Components: advanced topics](Components-advanced-topics)
+* [Form validation](Form-validation)
 * [Routing](Routing)
 * JSON
   * [Introduction](Introduction-to-JSON-serialization)
