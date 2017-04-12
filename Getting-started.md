@@ -84,7 +84,7 @@ Run the command provided below:
 mvn archetype:generate \
   -DarchetypeGroupId=org.teavm.flavour \
   -DarchetypeArtifactId=teavm-flavour-application \
-  -DarchetypeVersion=0.1.0-dev-10
+  -DarchetypeVersion=0.1.0-dev-23
 ```
 
 This should generate a new minimal Flavour application.
@@ -121,3 +121,5 @@ mvn install
 
 You should get resulting file `example/target/teavm-flavour-example-SNAPSHOT.war`.
 Deploy it in any servlet container (Tomcat, for example) and open in the browser.
+
+Another example is [TodoMVC](https://github.com/konsoletyper/teavm-flavour-examples-todomvc) application written in Kotlin.
