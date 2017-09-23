@@ -157,3 +157,48 @@ which can be used as follows:
 ```html
 <div prefix:my-component="{ first: 'foo', second: 'bar' }">Nothing useful here</div>
 ```
+
+
+# Bidirectional binding
+
+You can emulate bidirectional binding by mapping same attribute or attribute content 
+to two different component properties.
+Due to expression shortcuts (i.e. `param -> foo = param` and `() -> foo` both have a shorter form `foo`),
+Flavour will handle this case properly.
+Example:
+
+```java
+@BindAttributeComponent(name = "bidir-binding")
+public class BidirExampleComponent implements Renderable {
+    private ModifierTarget target;
+    private Supplier<String> fooSupplier;
+    private Consumer<String> fooConsumer;
+
+    public BidirExampleComponent(ModifierTarget target) {
+        this.target = target;
+    }
+
+    @BindContent
+    public void setFooSupplier(Supplier<String> fooSupplier) {
+        this.fooSupplier = fooSupplier;
+    }
+    
+    @BindContent
+    public void setFooConsumer(Consumer<String> fooConsumer) {
+        this.fooConsumer = fooConsumer;
+    }
+
+    @Override
+    public void render() {
+        // Use fooSupplier and fooConsumer here
+    }
+
+    @Override
+    public void destroy() {
+    }
+}
+```
+
+```html
+<div prefix:bidir-binding="myProperty">Nothing useful here</div>
+```
