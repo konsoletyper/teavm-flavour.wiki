@@ -11,66 +11,14 @@ Flavour uses Maven as a build system, and it's the only official option, since T
 
 Of course you need JDK 8+ installed.
 
-*Note that currently Flavour is in development preview status. 
-It is not published on Maven Central, nor it's supported by stable versions of TeaVM.
-The provided instructions explain how to setup development versions of corresponding tools.*
-
-
-# Configuring bintray repository
-
-Flavour artifacts are published on bintray.
-You should configure Maven in order to start development with Flavour.
-
-First, create a new `$HOME/.m2/settings.xml` file, if missing, with the following content:
-
-```xml
-<?xml version="1.0" encoding="UTF-8" ?>
-<settings xsi:schemaLocation='http://maven.apache.org/SETTINGS/1.0.0 http://maven.apache.org/xsd/settings-1.0.0.xsd'
-          xmlns='http://maven.apache.org/SETTINGS/1.0.0' xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance'>
-    
-  <profiles>
-    <profile>
-      <repositories>
-        <repository>
-          <snapshots>
-            <enabled>false</enabled>
-          </snapshots>
-          <id>bintray-konsoletyper-teavm</id>
-          <name>bintray</name>
-          <url>http://dl.bintray.com/konsoletyper/teavm</url>
-        </repository>
-      </repositories>
-      <pluginRepositories>
-        <pluginRepository>
-          <snapshots>
-            <enabled>false</enabled>
-          </snapshots>
-          <id>bintray-konsoletyper-teavm</id>
-          <name>bintray-plugins</name>
-          <url>http://dl.bintray.com/konsoletyper/teavm</url>
-        </pluginRepository>
-      </pluginRepositories>
-      <id>bintray</id>
-    </profile>
-  </profiles>
-  <activeProfiles>
-    <activeProfile>bintray</activeProfile>
-  </activeProfiles>
-</settings>
-```
-
-If you already have this file, simply copy relevant parts there.
-
 
 # Installing TeaVM
 
-Open *Settings -> Plugins -> Browse repositories... -> Manage repositories...*, 
-click Add button and enter `http://teavm.org/idea/dev/teavmRepository.xml`.
-Then get back to *Browse repositories* and pick TeaVM plugin from the list.
+Open *Settings -> Plugins -> Browse repositories...* and pick TeaVM plugin from the list.
 
 After plugin installed, you can enable experimental compiler daemon which speeds up recompilation speed. 
 To to so, go to *Settings* -> *Build, Execution, Deployment* -> *Compiler* -> *TeaVM compiler* 
-and enable *use build daemon* flag.
+and enable *use build daemon* and *incremental build* flags.
 
 Using TeaVM plugin for IDEA, you won't need to run Maven each time to rebuild JavaScript.
 Standard *Build Project* button will rebuild JavaScript as soon as Java compiler completes its work.
@@ -84,7 +32,7 @@ Run the command provided below:
 mvn archetype:generate \
   -DarchetypeGroupId=org.teavm.flavour \
   -DarchetypeArtifactId=teavm-flavour-application \
-  -DarchetypeVersion=0.1.0-dev-23
+  -DarchetypeVersion=0.1.0
 ```
 
 This should generate a new minimal Flavour application.
@@ -122,4 +70,7 @@ mvn install
 You should get resulting file `example/target/teavm-flavour-example-SNAPSHOT.war`.
 Deploy it in any servlet container (Tomcat, for example) and open in the browser.
 
-Another example is [TodoMVC](https://github.com/konsoletyper/teavm-flavour-examples-todomvc) application written in Kotlin.
+Another examples are:
+
+ * [Minesweeper](https://github.com/konsoletyper/teavm-flavour-minesweeper)
+ * [TodoMVC](https://github.com/konsoletyper/teavm-flavour-examples-todomvc) application written in Kotlin.
